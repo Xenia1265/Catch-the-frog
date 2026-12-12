@@ -21,10 +21,8 @@ body {
     left: 20px;
     background: white;
     padding: 15px 20px;
-    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     max-width: 300px;
-    z-index: 10;
 }
 
 #links-container h3 {
@@ -50,7 +48,7 @@ body {
     text-decoration: underline;
 }
 
-.status-badge {
+#status {
     display: inline-block;
     margin-top: 10px;
     font-size: 13px;

@@ -1,6 +1,6 @@
-const img = document.getElementById("runaway-img");
-const linksList = document.getElementById("links-list");
-const statusText = document.getElementById("status");
+const img = document.querySelector("#runaway-img");
+const linksList = document.querySelector("#links-list");
+const statusText = document.querySelector("#status");
 
 let isCaught = false;
 
@@ -15,13 +15,13 @@ const articles = [
 function moveFrogRandomly() {
     const maxX = window.innerWidth - (img.offsetWidth || 200);
     const maxY = window.innerHeight - (img.offsetHeight || 200);
-    img.style.left = Math.max(0, Math.random() * maxX) + 'px';
-    img.style.top = Math.max(0, Math.random() * maxY) + 'px';
+    img.style.left = Math.max(0, Math.random() * maxX) + "px";
+    img.style.top = Math.max(0, Math.random() * maxY) + "px";
 }
 
 moveFrogRandomly();
 
-document.addEventListener("mousemove", (event) => {
+function handleMouseMove (event) {
     if (isCaught) return;
 
     const imgRect = img.getBoundingClientRect();
@@ -51,17 +51,38 @@ document.addEventListener("mousemove", (event) => {
         img.style.left = `${Math.max(0, newX)}px`;
         img.style.top = `${Math.max(0, newY)}px`;
     }
-});
+};
 
-function getRandomArticleFromList() {
+document.addEventListener("mousemove", handleMouseMove);
+
+function getRandomArticle() {
     const randomIndex = Math.floor(Math.random() * articles.length);
-    const selectedArticle = articles.splice(randomIndex, 1)[0];
-    return selectedArticle;
+    return articles.splice(randomIndex, 1)[0];
 }
 
-img.addEventListener("click", () => {
-    if (isCaught) return;
-    const article = getRandomArticleFromList();
+function handleAnyLinkClick(e) {
+    if (e.target.tagName !== "A") return;
+    if (!isCaught) return;
+
+    if (articles.length === 0) {
+        statusText.textContent = "Это была последняя статья.";
+        img.style.opacity = "0.3";
+        img.style.cursor = "default";
+        linksList.removeEventListener("click", handleAnyLinkClick);
+        img.removeEventListener("click", handleFrogClick);
+        document.removeEventListener("mousemove", handleMouseMove);
+        return;
+    }
+    isCaught = false;
+    img.style.opacity = "1";
+    statusText.textContent = `Лягушка сбежала! Осталось статей: ${articles.length}. Поймай её снова.`;
+    moveFrogRandomly();
+}
+
+function handleFrogClick() {
+    if (isCaught || articles.length === 0) return;
+
+    const article = getRandomArticle();
     isCaught = true;
     img.style.opacity = "0.5";
 
@@ -71,21 +92,11 @@ img.addEventListener("click", () => {
     link.textContent = article.title;
     link.target = "_blank";
 
-    link.addEventListener("click", () => {
-        if (articles.length === 0) {
-            statusText.textContent = "Это была последняя статья. Все ссылки открыты.";
-            img.style.opacity = "0.3";
-            img.style.cursor = "default"
-            return;
-        }
-        isCaught = false;
-        img.style.opacity = "1";
-        statusText.textContent = `Лягушка сбежала! Осталось статей: ${articles.length}. Поймай её снова.`;
-        moveFrogRandomly();
-    });
-
     li.appendChild(link);
     linksList.appendChild(li);
 
-    statusText.textContent = "Пройди по любой ссылке, чтобы прочитать.";
-});
+    statusText.textContent = "Открой любую статью из списка, чтобы продолжить.";
+};
+
+img.addEventListener("click", handleFrogClick);
+linksList.addEventListener("click", handleAnyLinkClick);

@@ -65,7 +65,7 @@ function handleAnyLinkClick(e) {
     if (!isCaught) return;
 
     if (articles.length === 0) {
-        statusText.innerHTML = "<div>Это была последняя статья.</div><br><div>Узнавай природу, и она станет твоим другом!</div>";
+        statusText.innerHTML = "<div>Это была последняя статья.</div><p>Узнавай природу, и она станет твоим другом!</p>";
         img.style.opacity = "0.3";
         img.style.cursor = "default";
         linksList.removeEventListener("click", handleAnyLinkClick);

@@ -14,7 +14,7 @@ const articles = [
 
 function moveFrogRandomly() {
     const maxX = window.innerWidth - (img.offsetWidth || 200);
-    const maxY = window.innerHeight - (img.offsetHeight || 200);
+    const maxY = window.innerHeight - (img.offsetHeight || 126);
     img.style.left = Math.max(0, Math.random() * maxX) + "px";
     img.style.top = Math.max(0, Math.random() * maxY) + "px";
 }
@@ -65,7 +65,7 @@ function handleAnyLinkClick(e) {
     if (!isCaught) return;
 
     if (articles.length === 0) {
-        statusText.textContent = "Это была последняя статья.";
+        statusText.innerHTML = "<div>Это была последняя статья.</div><br><div>Узнавай природу, и она станет твоим другом!</div>";
         img.style.opacity = "0.3";
         img.style.cursor = "default";
         linksList.removeEventListener("click", handleAnyLinkClick);
